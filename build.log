@@ -1,0 +1,94 @@
+=== queued Sat Jul 18 09:09:38 PM UTC 2026: Build a complete online church platform web app. Save everything to ~/ai-work-factory/projects/church-platform/
+
+DESIGN: Black background, white fine lines, minimal/clean. Think premium dark mode — like a high-end Apple aesthetic but for a church. White text, white thin borders, no color except maybe a single subtle gold accent for CTAs.
+
+FEATURES (MVP):
+1. Home/landing page — church name placeholder, hero section, upcoming service times, live stream embed area
+2. Member registration/login — free, no charge, email + phone, name, profile. Supabase auth.
+3. Sermon archive — grid of past sermons, each with title/date/speaker/description, video embed (YouTube or uploaded). Searchable.
+4. Optional tithe/donation page — Payfast integration (use Dean's existing Payfast merchant 35899543 from gateway.json or .secrets/). Clear messaging: 'Give freely, no obligation.' Suggested amounts + custom. One-time and recurring.
+5. Live stream page — embed area (YouTube Live or Mux placeholder), countdown to next service.
+6. Prayer request form — name (optional), prayer request text, submitted to pastor email.
+7. Contact/About page.
+
+TECH STACK:
+- Next.js 14 (App Router)
+- Tailwind CSS (dark theme, black bg #0a0a0a, white lines #ffffff with low opacity)
+- Supabase for auth + database
+- Payfast for donations
+- Deploy-ready for Vercel
+
+PHASE 2 (scaffold only, not wired):
+- AI pastoral support chatbot placeholder (Claude-powered)
+- Crisis escalation with SADAG numbers visible in footer always: 0800 456 789
+
+IMPORTANT:
+- No membership fees anywhere in the UI
+- Donation page must clearly say 'optional' and 'free to give what you feel led to give'
+- POPIA-compliant privacy policy page (basic template)
+- Mobile-first responsive design
+- Church name placeholder: 'The Church' (pastor can change later)
+
+Deliver: full working Next.js project with all pages, components, Payfast donation flow wired (test mode), Supabase schema SQL, and a README with setup instructions. WhatsApp Dean when done.
+=== worker started: Sat Jul 18 09:09:38 PM UTC 2026 ===
+=== got background slot: Sat Jul 18 09:09:38 PM UTC 2026 ===
+=== live chat lane clear, building: Sat Jul 18 09:10:08 PM UTC 2026 ===
+Failed to authenticate. API Error: 401 Invalid authentication credentials
+=== worker finished: Sat Jul 18 09:10:12 PM UTC 2026 (claude exit 1) ===
+✅ Sent via gateway (whatsapp). Message ID: 3EB0FC1722A2C1C988341A
+=== queued Sat Jul 18 09:27:13 PM UTC 2026: Build a complete online church platform. Save everything to ~/ai-work-factory/projects/church-platform/ (overwrite/replace what's there).
+
+STACK (all free):
+- Next.js 14 (App Router) + Tailwind CSS
+- PocketBase (self-hosted backend — single binary, no external accounts)
+- YouTube embeds for sermons and live streaming
+- Payfast in test/sandbox mode for donations
+- Vercel-ready (vercel.json included)
+
+DESIGN:
+- Background: #0a0a0a (near black)
+- Accents: white fine lines, white text
+- Premium dark aesthetic — minimal, clean, no clutter
+- Mobile-first responsive
+
+PAGES TO BUILD (all fully functional):
+1. / — Home: Hero with church name 'The Church' (easy to swap), service times, welcome message, links to sermons + donate
+2. /sermons — Grid of sermon cards. Each card: title, date, speaker, thumbnail from YouTube. Clicking opens an embedded YouTube player. Sermons loaded from PocketBase collection.
+3. /live — Live stream page. Embeds a YouTube Live stream (pastor pastes YouTube Live URL in PocketBase admin). Shows 'No live stream right now' when no URL is set.
+4. /donate — Optional donation page. Clear messaging: 'Give freely, no obligation.' Payfast form in test mode. Amounts: R50, R100, R200, R500, custom. Thank-you redirect page /donate/thanks.
+5. /prayer — Prayer request form. Name (optional), request text, submit. Saves to PocketBase. Simple confirmation message.
+6. /register — Member registration. Name, email, password. Creates account in PocketBase auth.
+7. /login — Login page. Email + password. JWT session via PocketBase.
+8. /about — About the church. Placeholder text easy to edit.
+9. /contact — Contact form + placeholder address/phone.
+10. /privacy — Simple POPIA-compliant privacy policy.
+
+POCKETBASE SETUP:
+- Include a README with exact steps to set up PocketBase locally and in production
+- Include the PocketBase schema as a JSON migrations file or clear instructions
+- Collections needed: sermons (title, date, speaker, youtube_url, description), prayer_requests (name, message, created), stream_url (single record with live_url field)
+
+PAYFAST:
+- Test merchant ID: 10000100, test key: 46f0cd694581a
+- Sandbox URL: https://sandbox.payfast.co.za/eng/process
+- ITN (notify) webhook route: /api/payfast/notify
+- Return URL: /donate/thanks
+- Cancel URL: /donate
+
+SAFETY / CRISIS SUPPORT:
+- Footer on every page: small text 'In crisis? Call SADAG: 0800 456 789 | Suicide Crisis Line: 0800 567 567'
+
+DELIVERABLES:
+- Full Next.js project with all pages
+- .env.example file
+- README.md with setup instructions (PocketBase + Vercel deploy)
+- All placeholder text clearly marked with TODO comments so pastor/dev can swap easily
+- NO broken imports, NO missing components — fully runnable with 'npm install && npm run dev'
+
+WhatsApp Dean when done with: the folder path, how to run it locally, and a summary of what was built.
+=== worker started: Sat Jul 18 09:27:13 PM UTC 2026 ===
+=== got background slot: Sat Jul 18 09:27:13 PM UTC 2026 ===
+=== live chat lane clear, building: Sat Jul 18 09:27:43 PM UTC 2026 ===
+Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authenticate to continue.
+=== worker finished: Sat Jul 18 09:27:47 PM UTC 2026 (claude exit 1) ===
+✅ Sent via gateway (whatsapp). Message ID: 3EB0B27CBC2BB421B1832A
